@@ -3702,3 +3702,205 @@ a.dev-pill:hover {
     border-radius: 999px;
   }
 }
+
+/* ==========================================================================
+   Desktop Two-Column Shell (Main Left + Sticky Contact & Info Panel Right)
+   ========================================================================== */
+
+.site-shell {
+  display: block;
+}
+
+.site-main-col {
+  min-width: 0;
+}
+
+.site-side-panel {
+  display: none;
+}
+
+@media (min-width: 1160px) {
+  .site-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 316px;
+    align-items: start;
+    background: #060910;
+  }
+
+  .site-main-col .wrap {
+    width: min(1080px, calc(100% - 52px));
+    margin-inline: auto;
+  }
+
+  .site-side-panel {
+    display: block;
+    position: sticky;
+    top: 108px;
+    align-self: start;
+    padding: 18px 18px 24px 12px;
+    max-height: calc(100dvh - 112px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    z-index: 20;
+  }
+
+  .side-panel-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 16px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(16, 24, 40, 0.96) 0%, rgba(10, 16, 28, 0.98) 100%);
+    border: 1px solid rgba(226, 168, 75, 0.24);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+  }
+
+  .side-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .side-panel-exp {
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(226, 168, 75, 0.14);
+    border: 1px solid rgba(226, 168, 75, 0.4);
+    color: var(--gold-bright);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .side-panel-block {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .side-panel-kicker {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+  }
+
+  .side-panel-phone {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: 0.2px;
+  }
+
+  .side-panel-phone:hover {
+    color: var(--gold-bright);
+  }
+
+  .side-panel-btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 4px;
+  }
+
+  .side-panel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 700;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .side-panel-btn:hover {
+    border-color: var(--gold);
+    background: rgba(226, 168, 75, 0.12);
+  }
+
+  .side-panel-btn--gold {
+    background: rgba(226, 168, 75, 0.16);
+    border-color: rgba(226, 168, 75, 0.45);
+    color: var(--gold-bright);
+  }
+
+  .side-panel-text {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .side-panel-sub {
+    margin: 0;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .side-panel-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    word-break: break-word;
+  }
+
+  .side-panel-link:hover,
+  .side-panel-map-link:hover {
+    color: var(--gold-bright);
+  }
+
+  .side-panel-map-link {
+    margin-top: 2px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #7dd3fc;
+  }
+
+  .side-panel-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .side-panel-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .side-panel-nav-item {
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.03);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .side-panel-nav-item:hover {
+    background: rgba(226, 168, 75, 0.1);
+    color: var(--gold-bright);
+  }
+
+  .side-panel-cta {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+
+  .floating-inquire {
+    display: none;
+  }
+}

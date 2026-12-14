@@ -8,6 +8,7 @@ import LnpLogo from '@/components/LnpLogo';
 import Navbar from '@/components/Navbar';
 import ScrollEffects from '@/components/ScrollEffects';
 import ServiceShowcase from '@/components/ServiceShowcase';
+import SideInfoPanel from '@/components/SideInfoPanel';
 import {
   EMAILS,
   FEATURED_PARTNERS,
@@ -33,46 +34,49 @@ export default function HomePage() {
       <ScrollEffects />
       <Navbar />
 
-      <main>
-        <div className="partner-ticker" aria-label="Trusted enterprise partners">
-          <div className="partner-ticker-track">
-            {[0, 1].map((groupIdx) => (
-              <div
-                key={groupIdx}
-                className="partner-ticker-group"
-                aria-hidden={groupIdx === 1 || undefined}
-              >
-                {FEATURED_PARTNERS.map((partner) => (
-                  <a
-                    key={`${groupIdx}-${partner.name}`}
-                    href="#clients"
-                    className="ticker-partner-item"
-                  >
-                    <span className={`ticker-logo-box ticker-logo-box--${partner.logoTone}`}>
-                      <img
-                        src={partner.logo}
-                        alt={groupIdx === 0 ? partner.name : ''}
-                        decoding="async"
-                      />
-                    </span>
-                    <span className="ticker-partner-name">{partner.name}</span>
-                    <i>◆</i>
-                  </a>
-                ))}
-              </div>
-            ))}
-          </div>
+      <div className="partner-ticker" aria-label="Trusted enterprise partners">
+        <div className="partner-ticker-track">
+          {[0, 1].map((groupIdx) => (
+            <div
+              key={groupIdx}
+              className="partner-ticker-group"
+              aria-hidden={groupIdx === 1 || undefined}
+            >
+              {FEATURED_PARTNERS.map((partner) => (
+                <a
+                  key={`${groupIdx}-${partner.name}`}
+                  href="#clients"
+                  className="ticker-partner-item"
+                >
+                  <span className={`ticker-logo-box ticker-logo-box--${partner.logoTone}`}>
+                    <img
+                      src={partner.logo}
+                      alt={groupIdx === 0 ? partner.name : ''}
+                      decoding="async"
+                    />
+                  </span>
+                  <span className="ticker-partner-name">{partner.name}</span>
+                  <i>◆</i>
+                </a>
+              ))}
+            </div>
+          ))}
         </div>
+      </div>
 
-        <div className="strip-bridge">
-          <div className="strip-bridge-inner wrap">
-            <span className="strip-bridge-rule" aria-hidden="true" />
-            <p>
-              Trusted by leading <em>brands &amp; institutions.</em>
-            </p>
-            <span className="strip-bridge-rule" aria-hidden="true" />
-          </div>
+      <div className="strip-bridge">
+        <div className="strip-bridge-inner wrap">
+          <span className="strip-bridge-rule" aria-hidden="true" />
+          <p>
+            Trusted by leading <em>brands &amp; institutions.</em>
+          </p>
+          <span className="strip-bridge-rule" aria-hidden="true" />
         </div>
+      </div>
+
+      <div className="site-shell">
+        <div className="site-main-col">
+          <main>
 
         <section className="hero" id="home">
           <div
@@ -331,9 +335,14 @@ export default function HomePage() {
         </section>
 
         <ContactSection />
-      </main>
+          </main>
 
-      <Footer />
+          <Footer />
+        </div>
+
+        <SideInfoPanel />
+      </div>
+
       <FloatingInquire />
     </>
   );
