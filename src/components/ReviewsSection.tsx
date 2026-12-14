@@ -2,10 +2,28 @@
 
 import { useEffect, useState } from 'react';
 import {
-  PLACEHOLDER_REVIEWS,
+  MAPS_URL,
   PORTFOLIO_PRESS_SAMPLES,
+  buildWhatsAppUrl,
   type PressSample,
 } from '@/data/services';
+
+const PORTFOLIO_HIGHLIGHTS = [
+  {
+    id: 'retail-roll',
+    tag: 'RETAIL & TELECOM',
+    title: 'Wide-Format Campaign Runs',
+    summary:
+      'High-volume roll-to-roll flex, vinyl, and store branding produced for Big Bazaar, Smart Bazaar, Spencer’s, and Vodafone.',
+  },
+  {
+    id: 'agri-roadshow',
+    tag: 'AGRI, PSU & NGO',
+    title: 'Roadshow Vans, Stalls & Offset',
+    summary:
+      'Promotional vehicle fabrication, exhibition booths (ADAMA), and multi-color offset print for Tata Motors, RVNL, Syngenta, and World Vision.',
+  },
+] as const;
 
 export default function ReviewsSection() {
   const [activeSample, setActiveSample] = useState<PressSample | null>(null);
@@ -26,26 +44,56 @@ export default function ReviewsSection() {
       <div className="wrap reveal">
         <div className="section-top">
           <div>
-            <div className="section-kicker">06 — CUSTOMER REVIEWS &amp; PRESS PROOF</div>
+            <div className="section-kicker">06 — CLIENT FEEDBACK &amp; PRESS PROOF</div>
             <h2>
-              Feedback from businesses
+              Proven on the press floor,
               <br />
-              <em>we print for.</em>
+              <em>verified on Google.</em>
             </h2>
           </div>
           <p>
-            Verified client testimonials will be published here once shared—meanwhile, explore real
-            press-floor and campaign photographs from our 2023 portfolio.
+            Read verified customer reviews directly on our Google Maps listing or explore real
+            production photographs from our 2023 portfolio below.
           </p>
         </div>
 
         <div className="reviews-grid">
-          {PLACEHOLDER_REVIEWS.map((item) => (
-            <article key={item.id} className="review-card review-card--placeholder">
-              <span className="review-placeholder-badge">{item.placeholderLabel}</span>
-              <p className="review-placeholder-copy">{item.prompt}</p>
+          <article className="review-card review-card--google">
+            <span className="review-placeholder-badge">GOOGLE MAPS REVIEWS</span>
+            <p className="review-highlight-title">Read or Leave a Review</p>
+            <p className="review-placeholder-copy">
+              View authentic customer ratings and feedback for Laxmi Narayan Printers, Kalyanpur,
+              Lucknow directly on Google.
+            </p>
+            <div className="review-actions">
+              <a
+                href={MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary review-action-btn"
+              >
+                View on Google Maps ↗
+              </a>
+              <a
+                href={buildWhatsAppUrl(
+                  'Hello Laxmi Narayan Printers, I would like to share feedback about my print order.'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost review-action-btn"
+              >
+                Send Feedback
+              </a>
+            </div>
+          </article>
+
+          {PORTFOLIO_HIGHLIGHTS.map((item) => (
+            <article key={item.id} className="review-card review-card--highlight">
+              <span className="review-placeholder-badge">{item.tag}</span>
+              <p className="review-highlight-title">{item.title}</p>
+              <p className="review-placeholder-copy">{item.summary}</p>
               <div className="review-placeholder-meta">
-                <span>[Client Name] · [Business / Organisation]</span>
+                <span>From LNP 2023 Client Portfolio</span>
               </div>
             </article>
           ))}
