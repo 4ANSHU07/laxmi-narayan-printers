@@ -94,9 +94,6 @@ export default function Navbar() {
                 </a>
               ))}
             </div>
-            <a href={`mailto:${EMAILS[0]}`} className="utility-link utility-email">
-              {EMAILS[0]}
-            </a>
             <a
               href={MAPS_URL}
               target="_blank"

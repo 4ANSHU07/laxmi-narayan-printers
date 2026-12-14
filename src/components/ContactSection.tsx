@@ -85,17 +85,6 @@ export default function ContactSection() {
               {copied ? 'Number copied ✓' : `Copy ${PHONE_DISPLAY}`}
             </button>
           </div>
-
-          <div className="contact-ops-strip">
-            <div className="ops-item">
-              <span>STUDIO HOURS</span>
-              <strong>Mon – Sat · Kalyanpur Press Floor</strong>
-            </div>
-            <div className="ops-item">
-              <span>ESTIMATES</span>
-              <strong>Fast Quotes via WhatsApp &amp; Call</strong>
-            </div>
-          </div>
         </div>
 
         <div className="contact-details">
@@ -112,10 +101,8 @@ export default function ContactSection() {
                 </span>
                 <div>
                   <span className="detail-kicker">PHONE &amp; WHATSAPP INQUIRY</span>
-                  <small className="detail-sub">Instant print consultation &amp; job desk</small>
                 </div>
               </div>
-              <span className="detail-badge">DIRECT LINE</span>
             </div>
 
             <div className="detail-phone-row">
@@ -153,10 +140,8 @@ export default function ContactSection() {
                 </span>
                 <div>
                   <span className="detail-kicker">EMAIL &amp; OFFICIAL WEB</span>
-                  <small className="detail-sub">Send artwork files, RFQs &amp; bulk specs</small>
                 </div>
               </div>
-              <span className="detail-badge">24/7 INBOX</span>
             </div>
 
             <div className="contact-links-grid">
@@ -195,10 +180,8 @@ export default function ContactSection() {
                 </span>
                 <div>
                   <span className="detail-kicker">VISIT OUR PRESS STUDIO</span>
-                  <small className="detail-sub">C-38, Nehru Vihar, Kalyanpur</small>
                 </div>
               </div>
-              <span className="detail-badge">LUCKNOW · 226022</span>
             </div>
 
             <p className="detail-address-copy">

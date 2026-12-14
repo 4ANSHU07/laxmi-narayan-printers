@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import ClienteleSection from '@/components/ClienteleSection';
 import ContactSection from '@/components/ContactSection';
@@ -11,14 +11,12 @@ import ServiceShowcase from '@/components/ServiceShowcase';
 import {
   EMAILS,
   FEATURED_PARTNERS,
-  HERO_METRICS,
   PHONE_DISPLAY,
   PHONE_E164,
   PHONE_NUMBERS,
   STUDIO_PILLARS,
   TEAM_BREAKDOWN,
   TEAM_TOTAL,
-  TICKER_ITEMS,
   TOTAL_SERVICES_COUNT,
   WEBSITE_DOMAIN,
   buildWhatsAppUrl,
@@ -179,39 +177,8 @@ export default function HomePage() {
               </aside>
             </div>
 
-            <div className="hero-metrics" aria-label="Studio highlights">
-              {HERO_METRICS.map((metric) => (
-                <div
-                  key={metric.label}
-                  className={`metric-pill${metric.highlight ? ' metric-pill-highlight' : ''}`}
-                >
-                  <strong>{metric.value}</strong>
-                  <span>{metric.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="hero-note wrap">
-            <span>01 / 05</span>
-            <span>IDEAS · INK · IMPACT</span>
           </div>
         </section>
-
-        <div className="press-ticker" aria-hidden="true">
-          <div className="ticker-track">
-            {[0, 1].map((groupIdx) => (
-              <div key={groupIdx} className="ticker-group">
-                {TICKER_ITEMS.map((item) => (
-                  <Fragment key={`${groupIdx}-${item}`}>
-                    <span>{item}</span>
-                    <i>◆</i>
-                  </Fragment>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
 
         <ServiceShowcase />
 
@@ -310,9 +277,6 @@ export default function HomePage() {
                   </div>
                   <h3>{pillar.title}</h3>
                   <p>{pillar.description}</p>
-                  <div className="pillar-foot">
-                    <span className="pillar-tag">{pillar.tag}</span>
-                  </div>
                 </article>
               ))}
             </div>
@@ -335,9 +299,6 @@ export default function HomePage() {
           <div className="wrap statement section-fg reveal">
             <div className="statement-content">
               <div className="section-kicker">04 — OUR QUALITY GUARANTEE</div>
-              <span className="quote-mark" aria-hidden="true">
-                “
-              </span>
               <h2>
                 Your message deserves
                 <br />a <em>zero-loophole print.</em>
@@ -347,11 +308,6 @@ export default function HomePage() {
                 quality inspectors—ensuring superior inks, paper, flex, vinyl, and acrylic substrates
                 reach you on time and within budget.
               </p>
-              <div className="statement-tags">
-                <span>Expert QC Inspectors</span>
-                <span>Pre-Press &amp; PicoJet</span>
-                <span>On-Schedule Delivery</span>
-              </div>
               <a
                 className="button button-gold"
                 href={craftWhatsappUrl}

@@ -86,21 +86,6 @@ export default function ServiceShowcase() {
         </div>
 
         <div className="catalogue-shell reveal">
-          <div className="catalogue-shell-head">
-            <div className="shell-head-left">
-              <div className="cmyk-dots" aria-hidden="true">
-                <span className="dot-c" />
-                <span className="dot-m" />
-                <span className="dot-y" />
-                <span className="dot-k" />
-              </div>
-              <span>INTERACTIVE PRINT SPECIFIER</span>
-            </div>
-            <span className="shell-head-hint">
-              Tap services to select · Multi-select supported
-            </span>
-          </div>
-
           <div className="catalogue-controls">
             <div className="filter-tabs" role="tablist" aria-label="Filter printing services">
               <button
@@ -182,7 +167,6 @@ export default function ServiceShowcase() {
                       </span>
                     </div>
                     <h3>{category.title}</h3>
-                    <p className="group-subtitle">{category.subtitle}</p>
                   </header>
 
                   <div className="service-tiles">
@@ -205,11 +189,6 @@ export default function ServiceShowcase() {
                       );
                     })}
                   </div>
-
-                  <footer className="group-foot">
-                    <span className="group-foot-dot" aria-hidden="true" />
-                    <span>{category.finishNote}</span>
-                  </footer>
                 </article>
               );
             })}
