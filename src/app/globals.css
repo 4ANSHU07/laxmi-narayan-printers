@@ -808,7 +808,27 @@ h2 em {
 
 /* Shared Section Rhythm */
 .section {
-  padding: 104px 0;
+  position: relative;
+  padding: 112px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(226, 168, 75, 0.45) 35%,
+    rgba(56, 189, 248, 0.38) 65%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 3;
 }
 
 .section-kicker {
@@ -833,7 +853,7 @@ h2 em {
 .intro-band {
   position: relative;
   overflow: hidden;
-  background: var(--bg);
+  background: #0f1829;
 }
 
 .about-bg-image,
@@ -1120,15 +1140,13 @@ h2 em {
 .services-band {
   position: relative;
   overflow: hidden;
-  background: var(--bg-elevated);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  background: #0e1626;
 }
 
 .statement-band {
   position: relative;
   overflow: hidden;
-  background: var(--bg);
+  background: #070b12;
 }
 
 .section-bg-video {
@@ -1801,8 +1819,7 @@ h2 em {
 .contact {
   position: relative;
   overflow: hidden;
-  background: var(--bg-elevated);
-  border-top: 1px solid var(--border);
+  background: #0e1626;
 }
 
 .contact-layout {
@@ -2312,8 +2329,7 @@ a.dev-pill:hover {
 
 /* Upper Trusted Clientele Section */
 .clients-band {
-  background: var(--bg-elevated);
-  border-bottom: 1px solid var(--border);
+  background: #070b12;
 }
 
 .clients-head {
@@ -2979,7 +2995,7 @@ a.dev-pill:hover {
   }
 
   .section {
-    padding: 34px 0;
+    padding: 44px 0;
   }
 
   .section-top {
@@ -3464,7 +3480,7 @@ a.dev-pill:hover {
 
 @media (max-width: 480px) {
   .section {
-    padding: 28px 0;
+    padding: 36px 0;
   }
 
   .cta-buttons {
