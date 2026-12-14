@@ -16,8 +16,6 @@ import {
   PHONE_E164,
   PHONE_NUMBERS,
   STUDIO_PILLARS,
-  TEAM_BREAKDOWN,
-  TEAM_TOTAL,
   TOTAL_SERVICES_COUNT,
   WEBSITE_DOMAIN,
   buildWhatsAppUrl,
@@ -205,7 +203,7 @@ export default function HomePage() {
 
           <div className="wrap intro reveal">
             <div className="intro-left">
-              <div className="section-kicker">03 — VISION, MISSION &amp; TEAM</div>
+              <div className="section-kicker">03 — VISION, MISSION &amp; INFRASTRUCTURE</div>
               <h2>
                 Good printing is
                 <br />
@@ -222,23 +220,8 @@ export default function HomePage() {
                 at every production stage—delivered on schedule at competitive prices.
               </p>
 
-              <div className="team-strip" aria-label="Total Company Employee breakdown">
-                <div className="team-strip-head">
-                  <span>TOTAL COMPANY EMPLOYEES</span>
-                  <strong>{TEAM_TOTAL} Members</strong>
-                </div>
-                <div className="team-roles-grid">
-                  {TEAM_BREAKDOWN.map((member) => (
-                    <div key={member.role} className="team-role-pill">
-                      <strong>{member.count}</strong>
-                      <span>{member.role}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
               <a className="under-link" href="#contact">
-                Talk to our print team <span>↗</span>
+                Discuss your print job <span>↗</span>
               </a>
             </div>
 

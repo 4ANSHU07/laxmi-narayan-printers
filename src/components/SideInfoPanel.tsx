@@ -5,7 +5,6 @@ import {
   MAPS_URL,
   PHONE_DISPLAY,
   PHONE_E164,
-  TEAM_TOTAL,
   TOTAL_SERVICES_COUNT,
   WEBSITE_DOMAIN,
   buildWhatsAppUrl,
@@ -14,7 +13,7 @@ import {
 const QUICK_LINKS = [
   { href: '#catalogue', label: '01 · Print Catalogue' },
   { href: '#clients', label: '02 · Trusted Clients' },
-  { href: '#about', label: '03 · Vision & Team' },
+  { href: '#about', label: '03 · Vision & Press' },
   { href: '#work', label: '04 · Quality Check' },
   { href: '#contact', label: '05 · Contact Desk' },
 ] as const;
@@ -53,9 +52,9 @@ export default function SideInfoPanel() {
         </div>
 
         <div className="side-panel-block">
-          <span className="side-panel-kicker">STUDIO &amp; TEAM</span>
+          <span className="side-panel-kicker">PRINT CAPABILITY</span>
           <p className="side-panel-text">
-            <strong>{TEAM_TOTAL} In-House Specialists</strong> · {TOTAL_SERVICES_COUNT}+ Services
+            <strong>{TOTAL_SERVICES_COUNT}+ Print Services</strong> · 10+ Yrs Experience
           </p>
           <p className="side-panel-sub">Zero-Loophole QC · On-Time Delivery</p>
         </div>

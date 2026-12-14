@@ -20,7 +20,7 @@ const playfairDisplay = Playfair_Display({
 export const metadata: Metadata = {
   title: 'LNP — Laxmi Narayan Printers | Commercial Offset, Signage & Print House, Lucknow',
   description:
-    'Laxmi Narayan Printers (LNP), Kalyanpur, Lucknow — 10+ years of experience, 23-member in-house press team, multi-color offset, PicoJet hoardings, glow signs, UV cards, corporate stationery & event branding.',
+    'Laxmi Narayan Printers (LNP), Kalyanpur, Lucknow — 10+ years of experience in multi-color offset, PicoJet hoardings, glow signs, UV cards, corporate stationery & event branding.',
 };
 
 export const viewport: Viewport = {

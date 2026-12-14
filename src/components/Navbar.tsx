@@ -14,7 +14,7 @@ const NAV_ITEMS = [
   { href: '#catalogue', id: 'catalogue', label: 'Catalogue' },
   { href: '#services', id: 'services', label: 'Services' },
   { href: '#clients', id: 'clients', label: 'Clients' },
-  { href: '#about', id: 'about', label: 'Vision & Team' },
+  { href: '#about', id: 'about', label: 'Vision & Press' },
   { href: '#work', id: 'work', label: 'Quality' },
   { href: '#contact', id: 'contact', label: 'Contact' },
 ] as const;

@@ -231,14 +231,6 @@ export const TOTAL_ROSTER_CLIENTS = CLIENT_GROUPS.reduce(
   0
 );
 
-export const TEAM_TOTAL = 23;
-export const TEAM_BREAKDOWN: TeamRole[] = [
-  { count: 1, role: 'Supervisor' },
-  { count: 3, role: 'Designers' },
-  { count: 3, role: 'Machine Men' },
-  { count: 16, role: 'Labour Staff' },
-];
-
 export const STUDIO_PILLARS: StudioPillar[] = [
   {
     index: '01',
@@ -266,11 +258,11 @@ export const STUDIO_PILLARS: StudioPillar[] = [
   },
   {
     index: '04',
-    title: '23-Member In-House Press',
+    title: 'Modern Press Infrastructure',
     tag: 'Offset · PicoJet · Bindery',
     accent: 'amber',
     description:
-      'Full in-house floor staffed by 1 Supervisor, 3 Designers, 3 Machine Men, and 16 Labour Staff operating PicoJet wide-format, multi-color offset, and finishing equipment.',
+      'Complete in-house production floor equipped with PicoJet wide-format, multi-color offset presses, pre-press computers, and precision finishing equipment.',
   },
 ];
 
