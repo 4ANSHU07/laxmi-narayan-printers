@@ -51,9 +51,13 @@ export default function ScrollEffects() {
       if (!destEl) return;
 
       e.preventDefault();
+      if (id === '#home' || id === '#top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
       const headerEl = document.querySelector<HTMLElement>('.site-header');
-      const headerOffset =
-        id === '#home' ? 0 : headerEl ? Math.round(headerEl.getBoundingClientRect().height + 6) : 114;
+      const headerOffset = headerEl ? Math.round(headerEl.getBoundingClientRect().height + 6) : 114;
       refreshBounds();
       const destY = Math.max(
         0,
