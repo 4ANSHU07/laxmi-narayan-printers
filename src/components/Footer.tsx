@@ -26,7 +26,13 @@ export default function Footer() {
           Printers (LNP). C-38, Nehru Vihar, Kalyanpur, Lucknow - 226022.
         </small>
 
-        <p className="developer-credit-line">Site developed by Harshal Nailwal</p>
+        <p className="developer-credit-line">
+          Site developed by Harshal Nailwal ·{' '}
+          <a href="mailto:harshalnailwal18@gmail.com">harshalnailwal18@gmail.com</a> ·{' '}
+          <a href="https://github.com/4ANSHU07" target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+        </p>
       </div>
     </footer>
   );

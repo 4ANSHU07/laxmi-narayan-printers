@@ -4200,6 +4200,16 @@ a.dev-pill:hover {
   color: var(--text-soft);
 }
 
+.developer-credit-line a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.developer-credit-line a:hover {
+  color: var(--gold-bright);
+}
+
 @media (max-width: 960px) {
   .gallery-grid,
   .reviews-grid {
