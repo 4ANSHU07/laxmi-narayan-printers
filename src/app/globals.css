@@ -3721,38 +3721,39 @@ a.dev-pill:hover {
 
 @media (min-width: 1160px) {
   .site-shell {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 316px;
-    align-items: start;
-    background: #060910;
+    display: block;
   }
 
   .site-main-col .wrap {
-    width: min(1080px, calc(100% - 52px));
-    margin-inline: auto;
+    width: min(1040px, calc(100% - 376px));
+    margin-left: clamp(28px, 4vw, 72px);
+    margin-right: auto;
   }
 
   .site-side-panel {
     display: block;
-    position: sticky;
-    top: 108px;
-    align-self: start;
-    padding: 18px 18px 24px 12px;
-    max-height: calc(100dvh - 112px);
+    position: fixed;
+    top: 112px;
+    right: 20px;
+    width: 292px;
+    max-height: calc(100dvh - 130px);
     overflow-y: auto;
     scrollbar-width: thin;
-    z-index: 20;
+    z-index: 45;
+    pointer-events: auto;
   }
 
   .side-panel-card {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding: 18px 16px;
+    gap: 13px;
+    padding: 16px 15px;
     border-radius: 18px;
-    background: linear-gradient(180deg, rgba(16, 24, 40, 0.96) 0%, rgba(10, 16, 28, 0.98) 100%);
-    border: 1px solid rgba(226, 168, 75, 0.24);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    background: rgba(11, 17, 30, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(226, 168, 75, 0.3);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.52);
   }
 
   .side-panel-head {
