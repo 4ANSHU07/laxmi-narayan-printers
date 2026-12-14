@@ -12,10 +12,11 @@ import {
 
 const QUICK_LINKS = [
   { href: '#catalogue', label: '01 · Print Catalogue' },
-  { href: '#clients', label: '02 · Trusted Clients' },
-  { href: '#about', label: '03 · Vision & Press' },
-  { href: '#work', label: '04 · Quality Check' },
-  { href: '#contact', label: '05 · Contact Desk' },
+  { href: '#gallery', label: '02 · Work Gallery' },
+  { href: '#clients', label: '03 · Clients' },
+  { href: '#about', label: '04 · About LNP' },
+  { href: '#process', label: '05 · How We Work' },
+  { href: '#contact', label: '07 · Contact' },
 ] as const;
 
 export default function SideInfoPanel() {
@@ -28,7 +29,6 @@ export default function SideInfoPanel() {
       <div className="side-panel-card">
         <div className="side-panel-head">
           <LnpLogo variant="compact" />
-          <span className="side-panel-exp">10+ YRS</span>
         </div>
 
         <div className="side-panel-block">
@@ -54,9 +54,9 @@ export default function SideInfoPanel() {
         <div className="side-panel-block">
           <span className="side-panel-kicker">PRINT CAPABILITY</span>
           <p className="side-panel-text">
-            <strong>{TOTAL_SERVICES_COUNT}+ Print Services</strong> · 10+ Yrs Experience
+            <strong>{TOTAL_SERVICES_COUNT}+ Print Services</strong> · Offset &amp; Signage
           </p>
-          <p className="side-panel-sub">Zero-Loophole QC · On-Time Delivery</p>
+          <p className="side-panel-sub">Quality checked at every stage</p>
         </div>
 
         <div className="side-panel-block">

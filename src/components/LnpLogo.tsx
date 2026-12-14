@@ -428,8 +428,8 @@ export default function LnpLogo({ variant = 'compact', className = '' }: LnpLogo
       </svg>
 
       <span className="brand-copy">
-        <strong>LAXMI NARAYAN</strong>
-        <small>PRINTERS · KALYANPUR, LUCKNOW</small>
+        <strong>LAXMI NARAYAN PRINTERS</strong>
+        <small>KALYANPUR, LUCKNOW</small>
       </span>
     </span>
   );

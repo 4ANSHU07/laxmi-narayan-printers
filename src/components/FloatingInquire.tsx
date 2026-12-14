@@ -1,14 +1,15 @@
+'use client';
+
+import { useSelectedServices } from '@/components/SelectedServicesContext';
 import {
   MAPS_URL,
   PHONE_DISPLAY,
   PHONE_E164,
-  buildWhatsAppUrl,
 } from '@/data/services';
 
 export default function FloatingInquire() {
-  const inquireUrl = buildWhatsAppUrl(
-    'Hello Laxmi Narayan Printers, I would like to inquire about a printing service.'
-  );
+  const { selectedServices, quoteHref } = useSelectedServices();
+  const count = selectedServices.length;
 
   return (
     <aside className="floating-inquire" aria-label="Quick inquiry actions">
@@ -34,12 +35,12 @@ export default function FloatingInquire() {
       </a>
 
       <a
-        href={inquireUrl}
+        href={quoteHref}
         target="_blank"
         rel="noopener noreferrer"
         className="floating-cta"
       >
-        <span>Inquire Now</span>
+        <span>{count > 0 ? `Inquire Now (${count})` : 'Inquire Now'}</span>
         <span aria-hidden="true">↗</span>
       </a>
     </aside>

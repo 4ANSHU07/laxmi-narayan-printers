@@ -46,21 +46,9 @@ export default function ContactSection() {
 
   return (
     <section className="section contact" id="contact">
-      <video
-        className="section-bg-video"
-        muted
-        loop
-        playsInline
-        preload="none"
-        aria-hidden="true"
-      >
-        <source src="/assets/hero-printing.mp4" type="video/mp4" />
-      </video>
-      <div className="section-bg-shade" aria-hidden="true" />
-
       <div className="wrap contact-layout section-fg reveal">
         <div className="contact-intro">
-          <div className="section-kicker">05 — GET IN TOUCH</div>
+          <div className="section-kicker">07 — GET IN TOUCH</div>
           <h2>
             Let&apos;s get
             <br />
@@ -196,6 +184,39 @@ export default function ContactSection() {
             >
               Open in Google Maps <span>↗</span>
             </a>
+          </div>
+
+          <div
+            className="detail-card detail-card--gold reveal-item"
+            style={{ '--stagger': '220ms' } as React.CSSProperties}
+          >
+            <div className="detail-card-head">
+              <div className="detail-card-title">
+                <span className="detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-13a.75.75 0 0 0-1.5 0v5c0 .414.336.75.75.75h3.5a.75.75 0 0 0 0-1.5h-2.75V5Z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </span>
+                <div>
+                  <span className="detail-kicker">WORKING HOURS &amp; GSTIN</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="business-meta-list">
+              <div className="business-meta-row">
+                <span>Working Hours</span>
+                <strong>[Placeholder: Opening days &amp; hours]</strong>
+              </div>
+              <div className="business-meta-row">
+                <span>GSTIN</span>
+                <strong>[Placeholder: 09XXXXXXXXXXXXX]</strong>
+              </div>
+            </div>
           </div>
         </div>
       </div>

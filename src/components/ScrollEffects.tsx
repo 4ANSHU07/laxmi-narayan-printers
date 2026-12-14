@@ -6,9 +6,7 @@ export default function ScrollEffects() {
   const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const videos = Array.from(
-      document.querySelectorAll<HTMLVideoElement>('.hero-video, .about-bg-video, .section-bg-video')
-    );
+    const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('.hero-video'));
 
     let videoObserver: IntersectionObserver | null = null;
     if ('IntersectionObserver' in window) {

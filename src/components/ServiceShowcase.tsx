@@ -1,12 +1,10 @@
 'use client';
 
-import Image from 'next/image';
 import { useMemo, useState, type CSSProperties } from 'react';
+import { useSelectedServices } from '@/components/SelectedServicesContext';
 import {
-  FEATURED_SERVICES,
   SERVICE_CATEGORIES,
   TOTAL_SERVICES_COUNT,
-  buildWhatsAppUrl,
   type ServiceCategoryId,
 } from '@/data/services';
 
@@ -15,7 +13,7 @@ type FilterValue = 'all' | ServiceCategoryId;
 export default function ServiceShowcase() {
   const [activeFilter, setActiveFilter] = useState<FilterValue>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const { selectedServices, toggleService, clearServices, quoteHref } = useSelectedServices();
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -38,37 +36,10 @@ export default function ServiceShowcase() {
 
   const hasVisibleGroups = categoryMatches.some((item) => item.visibleCount > 0);
   const isSingleFocus = activeFilter !== 'all' || normalizedQuery.length > 0;
-
-  const toggleService = (name: string) => {
-    setSelectedServices((prev) =>
-      prev.includes(name) ? prev.filter((item) => item !== name) : [...prev, name]
-    );
-  };
-
   const selectedCount = selectedServices.length;
-  const quoteHref =
-    selectedCount === 0
-      ? buildWhatsAppUrl(
-          'Hello Laxmi Narayan Printers, I would like to enquire about a printing service.'
-        )
-      : buildWhatsAppUrl(
-          `Hello Laxmi Narayan Printers, I would like a quotation for: ${selectedServices.join(', ')}.`
-        );
 
   return (
     <section className="section services-band" id="catalogue">
-      <video
-        className="section-bg-video"
-        muted
-        loop
-        playsInline
-        preload="none"
-        aria-hidden="true"
-      >
-        <source src="/assets/services-bg.mp4" type="video/mp4" />
-      </video>
-      <div className="section-bg-shade" aria-hidden="true" />
-
       <div className="wrap section-fg">
         <div className="section-top reveal">
           <div>
@@ -240,7 +211,7 @@ export default function ServiceShowcase() {
                 type="button"
                 className="button button-ghost"
                 hidden={selectedCount === 0}
-                onClick={() => setSelectedServices([])}
+                onClick={clearServices}
               >
                 Clear All
               </button>
@@ -257,38 +228,6 @@ export default function ServiceShowcase() {
               </a>
             </div>
           </div>
-        </div>
-
-        <div className="service-grid featured-services reveal" id="services">
-          {FEATURED_SERVICES.map((service, idx) => (
-            <article
-              key={service.badge}
-              className="service-card reveal-item"
-              style={{ '--stagger': `${idx * 85}ms` } as CSSProperties}
-            >
-              <div className="card-media">
-                <Image
-                  src={service.image}
-                  alt={service.alt}
-                  width={1200}
-                  height={750}
-                  loading="lazy"
-                />
-                <span className="service-number">{service.badge}</span>
-              </div>
-              <div className="card-body">
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <a
-                  className="card-link"
-                  href="#catalogue"
-                  onClick={() => setActiveFilter(service.targetCategory)}
-                >
-                  {service.linkLabel} <span>→</span>
-                </a>
-              </div>
-            </article>
-          ))}
         </div>
       </div>
     </section>

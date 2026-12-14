@@ -14,7 +14,7 @@ export default function ClienteleSection() {
       <div className="wrap reveal">
         <div className="section-top clients-head">
           <div>
-            <div className="section-kicker">02 — OUR CLIENTELE · PAN-INDIA &amp; LUCKNOW</div>
+            <div className="section-kicker">03 — OUR CLIENTELE · PAN-INDIA &amp; LUCKNOW</div>
             <h2>
               Trusted by leading
               <br />

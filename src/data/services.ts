@@ -73,7 +73,6 @@ export const PHONE_NUMBERS = [
 
 export const EMAILS = [
   'laxminarayanprinters01@gmail.com',
-  'mbkjoshi@gmail.com',
 ] as const;
 
 export const ADDRESS_SHORT = 'C-38, Nehru Vihar, Kalyanpur, Lucknow - 226022';
@@ -85,11 +84,160 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+export interface OwnerPillar {
+  id: string;
+  pillarNumber: string;
+  namePlaceholder: string;
+  rolePlaceholder: string;
+  bioPlaceholder: string;
+}
+
+export const THREE_PILLAR_OWNERS: OwnerPillar[] = [
+  {
+    id: 'owner-1',
+    pillarNumber: 'PILLAR I',
+    namePlaceholder: '[Placeholder: Owner 1 Name]',
+    rolePlaceholder: '[Placeholder: Role / Division]',
+    bioPlaceholder: 'Send owner photo, name, and a short line about their leadership at LNP.',
+  },
+  {
+    id: 'owner-2',
+    pillarNumber: 'PILLAR II',
+    namePlaceholder: '[Placeholder: Owner 2 Name]',
+    rolePlaceholder: '[Placeholder: Role / Division]',
+    bioPlaceholder: 'Send owner photo, name, and a short line about their leadership at LNP.',
+  },
+  {
+    id: 'owner-3',
+    pillarNumber: 'PILLAR III',
+    namePlaceholder: '[Placeholder: Owner 3 Name]',
+    rolePlaceholder: '[Placeholder: Role / Division]',
+    bioPlaceholder: 'Send owner photo, name, and a short line about their leadership at LNP.',
+  },
+];
+
+export interface WorkGalleryItem {
+  id: string;
+  title: string;
+  category: 'Offset' | 'Stationery' | 'Signage' | 'Press';
+  image?: string;
+  alt: string;
+  caption: string;
+  isPlaceholder?: boolean;
+}
+
+export interface ProcessStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface ReviewSlot {
+  id: string;
+  placeholderLabel: string;
+  prompt: string;
+}
+
+export const HOW_WE_WORK_STEPS: ProcessStep[] = [
+  {
+    step: '01',
+    title: 'Enquiry',
+    description: 'Share your print quantity, size, paper or substrate preference via WhatsApp, call, or email.',
+  },
+  {
+    step: '02',
+    title: 'Design',
+    description: 'Our pre-press studio prepares print-ready layouts or checks your supplied artwork.',
+  },
+  {
+    step: '03',
+    title: 'Proof',
+    description: 'Review colours, spelling, and dimensions before plates or wide-format media go to press.',
+  },
+  {
+    step: '04',
+    title: 'Print',
+    description: 'Produced on multi-color offset and PicoJet machines with quality checked at every stage.',
+  },
+  {
+    step: '05',
+    title: 'Delivery',
+    description: 'Finished, trimmed, packed, and dispatched on schedule from our Kalyanpur press.',
+  },
+];
+
+export const WORK_GALLERY_ITEMS: WorkGalleryItem[] = [
+  {
+    id: 'offset-press',
+    title: 'Multi-Color Offset Production',
+    category: 'Offset',
+    image: '/assets/service-offset.jpg',
+    alt: 'High-speed multi-color offset printing press sheets inside Laxmi Narayan Printers',
+    caption: 'Commercial catalogues, brochures, magazines, and high-volume publication runs.',
+  },
+  {
+    id: 'corporate-stationery',
+    title: 'Executive Stationery & Cards',
+    category: 'Stationery',
+    image: '/assets/service-stationery.jpg',
+    alt: 'Printed visiting cards, letterheads, envelopes, and executive stationery flatlay',
+    caption: 'Visiting cards, letterheads, envelopes, corporate diaries, and UV wedding cards.',
+  },
+  {
+    id: 'wide-format-signage',
+    title: 'PicoJet Signage & Roll Press',
+    category: 'Signage',
+    image: '/assets/service-rollpress.jpg',
+    alt: 'Large-format roll press and industrial signage fabrication',
+    caption: 'Hoardings, glow sign boards, vinyl, one-way vision, and acrylic alphabet boards.',
+  },
+  {
+    id: 'press-craft',
+    title: 'Quality-Checked Press Floor',
+    category: 'Press',
+    image: '/assets/studio-craft.jpg',
+    alt: 'Multi-unit industrial offset printing press delivering full-color sheets',
+    caption: 'Calibrated ink density and finishing inspected at every production stage.',
+  },
+  {
+    id: 'placeholder-signage',
+    title: '[Placeholder: Real Outdoor Hoarding / Glow Sign]',
+    category: 'Signage',
+    alt: 'Placeholder for real hoarding or glow sign installation photo',
+    caption: 'Send a real outdoor hoarding or acrylic board photo to display here.',
+    isPlaceholder: true,
+  },
+  {
+    id: 'placeholder-uv',
+    title: '[Placeholder: Real Brochure / UV Card Sample]',
+    category: 'Stationery',
+    alt: 'Placeholder for real UV wedding card or brochure sample photo',
+    caption: 'Send a real printed brochure or UV card photo to display here.',
+    isPlaceholder: true,
+  },
+];
+
+export const PLACEHOLDER_REVIEWS: ReviewSlot[] = [
+  {
+    id: 'review-1',
+    placeholderLabel: '[Placeholder: Customer Review 01]',
+    prompt: 'Client name, organisation & real feedback quote will appear here once provided.',
+  },
+  {
+    id: 'review-2',
+    placeholderLabel: '[Placeholder: Customer Review 02]',
+    prompt: 'Client name, organisation & real feedback quote will appear here once provided.',
+  },
+  {
+    id: 'review-3',
+    placeholderLabel: '[Placeholder: Customer Review 03]',
+    prompt: 'Client name, organisation & real feedback quote will appear here once provided.',
+  },
+];
+
 export const HERO_METRICS: HeroMetric[] = [
-  { value: '10+ Years', label: 'Printing Experience', highlight: true },
-  { value: '23 Team', label: 'In-House Specialists & Staff' },
   { value: '41+ Services', label: 'Offset, Signage & Events' },
-  { value: 'Zero-Loophole', label: 'Expert QC & On-Time Delivery' },
+  { value: 'Stage-Wise QC', label: 'Quality checked at every stage' },
 ];
 
 export const TICKER_ITEMS: string[] = [
@@ -251,10 +399,10 @@ export const STUDIO_PILLARS: StudioPillar[] = [
   {
     index: '03',
     title: 'Quality & On-Time Delivery',
-    tag: 'Zero-Loophole QC',
+    tag: 'Quality checked at every stage',
     accent: 'gold',
     description:
-      'Every print stage is monitored by stringent expert quality inspectors so zero loopholes occur, backed by reliable turnaround within committed deadlines.',
+      'Quality checked at every stage by experienced inspectors, backed by reliable turnaround within committed deadlines.',
   },
   {
     index: '04',
