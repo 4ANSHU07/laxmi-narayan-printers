@@ -224,6 +224,9 @@ input {
   position: relative;
   width: 100%;
   aspect-ratio: 330 / 182;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  animation: lnpFloatSmooth 5.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
 .lnp-logo--full .lnp-logo-svg {
@@ -242,6 +245,36 @@ input {
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, transparent 72%);
   pointer-events: none;
   will-change: transform, opacity;
+  animation: lnpFloorShadow 5.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes lnpFloatSmooth {
+  0%,
+  100% {
+    transform: translate3d(0, 2px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes lnpFloorShadow {
+  0%,
+  100% {
+    transform: scale(1, 1);
+    opacity: 0.64;
+  }
+  50% {
+    transform: scale(0.84, 1);
+    opacity: 0.36;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lnp-3d-body,
+  .lnp-3d-floor {
+    animation: none;
+  }
 }
 
 /* Sticky Glass Header */

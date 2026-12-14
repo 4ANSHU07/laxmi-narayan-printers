@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useId, useRef } from 'react';
+import React, { useId } from 'react';
 
 interface LnpLogoProps {
   /** 'compact' renders the sharp header lockup; 'full' renders the high-detail 3D floating emblem. */
@@ -56,10 +56,6 @@ const LETTER_PATHS = [
 
 export default function LnpLogo({ variant = 'compact', className = '' }: LnpLogoProps) {
   const uid = useId().replace(/:/g, '');
-  const stageRef = useRef<HTMLDivElement>(null);
-  const floatBodyRef = useRef<HTMLDivElement>(null);
-  const floorShadowRef = useRef<HTMLDivElement>(null);
-  const sheenRef = useRef<SVGLinearGradientElement>(null);
 
   const gradSilver = `lnp-silver-${uid}`;
   const gradSilverEdge = `lnp-silver-edge-${uid}`;
@@ -77,73 +73,12 @@ export default function LnpLogo({ variant = 'compact', className = '' }: LnpLogo
   const shadowSoft = `lnp-shadow-${uid}`;
   const innerBevel = `lnp-bevel-${uid}`;
 
-  useEffect(() => {
-    if (variant !== 'full') return;
-
-    let rafId = 0;
-    let isVisible = true;
-    const startTime = performance.now();
-
-    const observer =
-      typeof IntersectionObserver !== 'undefined' && stageRef.current
-        ? new IntersectionObserver(
-            (entries) => {
-              isVisible = entries[0]?.isIntersecting ?? true;
-            },
-            { threshold: 0.05 }
-          )
-        : null;
-
-    if (observer && stageRef.current) {
-      observer.observe(stageRef.current);
-    }
-
-    const tick = (now: number) => {
-      rafId = requestAnimationFrame(tick);
-      if (!isVisible || document.hidden) return;
-
-      const t = (now - startTime) * 0.001;
-
-      // Pure crisp vertical zero-gravity levitation (no CSS 3D warp to preserve vector Retina sharpness)
-      const gravY = Math.sin(t * 1.12) * 7.5 + Math.cos(t * 0.56) * 1.4 - 4;
-
-      if (floatBodyRef.current) {
-        floatBodyRef.current.style.transform = `translate3d(0px, ${gravY.toFixed(2)}px, 0px)`;
-      }
-
-      if (floorShadowRef.current) {
-        const liftFactor = (gravY + 13) / 18;
-        const shadowScaleX = 0.82 + liftFactor * 0.18;
-        const shadowOpacity = 0.36 + liftFactor * 0.34;
-        floorShadowRef.current.style.transform = `scale(${shadowScaleX.toFixed(3)}, 1)`;
-        floorShadowRef.current.style.opacity = shadowOpacity.toFixed(3);
-      }
-
-      if (sheenRef.current) {
-        const sweep = ((t * 0.32) % 2.5) - 0.65;
-        const x1 = sweep * 330;
-        sheenRef.current.setAttribute('x1', x1.toFixed(1));
-        sheenRef.current.setAttribute('x2', (x1 + 110).toFixed(1));
-      }
-    };
-
-    rafId = requestAnimationFrame(tick);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      observer?.disconnect();
-    };
-  }, [variant]);
-
   if (variant === 'full') {
     return (
-      <div
-        ref={stageRef}
-        className={`lnp-logo lnp-logo--full lnp-3d-stage ${className}`.trim()}
-      >
-        <div ref={floorShadowRef} className="lnp-3d-floor" aria-hidden="true" />
+      <div className={`lnp-logo lnp-logo--full lnp-3d-stage ${className}`.trim()}>
+        <div className="lnp-3d-floor" aria-hidden="true" />
 
-        <div ref={floatBodyRef} className="lnp-3d-body">
+        <div className="lnp-3d-body">
           <svg
             className="lnp-logo-svg"
             viewBox="0 0 330 182"
@@ -191,7 +126,7 @@ export default function LnpLogo({ variant = 'compact', className = '' }: LnpLogo
                 <stop offset="100%" stopColor="#fde68a" />
               </linearGradient>
 
-              <linearGradient id={gradSheen} x1="-80" y1="60" x2="40" y2="138" gradientUnits="userSpaceOnUse" ref={sheenRef}>
+              <linearGradient id={gradSheen} x1="90" y1="60" x2="220" y2="138" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
                 <stop offset="48%" stopColor="#ffffff" stopOpacity="0.26" />
                 <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
