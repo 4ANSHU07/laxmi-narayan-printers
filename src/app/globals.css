@@ -4168,6 +4168,26 @@ a.dev-pill:hover {
   color: var(--text-soft);
 }
 
+.reviews-portfolio-block {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.reviews-portfolio-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+}
+
+.reviews-portfolio-note {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
 /* Business Hours & GSTIN */
 .business-meta-list {
   display: flex;

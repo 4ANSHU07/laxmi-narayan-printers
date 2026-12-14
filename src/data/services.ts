@@ -138,6 +138,66 @@ export interface ReviewSlot {
   prompt: string;
 }
 
+export interface PressSample {
+  id: string;
+  category: string;
+  title: string;
+  caption: string;
+  image: string;
+  alt: string;
+}
+
+export const PORTFOLIO_PRESS_SAMPLES: PressSample[] = [
+  {
+    id: 'big-bazaar-roll-print',
+    category: 'Wide-Format',
+    title: 'Big Bazaar Campaign Roll Print',
+    caption: 'High-volume retail campaign media printed on wide-format roll press at LNP.',
+    image: '/assets/samples/big-bazaar-roll-print.jpg',
+    alt: 'Wide-format roll press printing Big Bazaar retail campaign banners at Laxmi Narayan Printers',
+  },
+  {
+    id: 'promo-van-branding',
+    category: 'Roadshow & Van',
+    title: 'Promotional Van Fabrication',
+    caption: 'Complete rural dealership roadshow vehicle wrap and structural branding.',
+    image: '/assets/samples/promo-van-branding.jpg',
+    alt: 'Branded promotional campaign van printed and fabricated for rural dealership activation',
+  },
+  {
+    id: 'exhibition-stall-branding',
+    category: 'Events & Stalls',
+    title: 'ADAMA Exhibition Stall Branding',
+    caption: 'Full trade-fair stall backdrop, pillar wraps, and counter graphics.',
+    image: '/assets/samples/exhibition-stall-branding.jpg',
+    alt: 'Exhibition stall and trade-fair booth branding printed for ADAMA India Pvt. Ltd.',
+  },
+  {
+    id: 'wide-format-banner-press',
+    category: 'Wide-Format',
+    title: 'In-House Banner Production',
+    caption: 'Continuous Hindi awareness & institutional flex production in our workshop.',
+    image: '/assets/samples/wide-format-banner-press.jpg',
+    alt: 'Laxmi Narayan Printers technician inspecting freshly printed wide-format flex banners',
+  },
+  {
+    id: 'offset-press-production',
+    category: 'Offset Press',
+    title: 'Multi-Color Offset Press Floor',
+    caption: 'Commercial sheet-fed multi-color offset unit for brochures, books, and leaflets.',
+    image: '/assets/samples/offset-press-production.jpg',
+    alt: 'Multi-color industrial offset printing press running commercial sheets at Laxmi Narayan Printers',
+  },
+  {
+    id: 'tiger-cutting-finishing',
+    category: 'Finishing',
+    title: 'Precision Guillotine Finishing',
+    caption: 'Post-press trimming and batch finishing checked at every stage.',
+    image: '/assets/samples/tiger-cutting-finishing.jpg',
+    alt: 'Operator trimming printed stacks on the Tiger paper cutting machine at Laxmi Narayan Printers',
+  },
+];
+
 export const HOW_WE_WORK_STEPS: ProcessStep[] = [
   {
     step: '01',
