@@ -4360,47 +4360,52 @@ a.dev-pill:hover {
 }
 
 :root[data-theme='light'] {
-  --bg: #f4efe6;
-  --bg-elevated: #ebe4d7;
-  --surface: #fbf8f1;
-  --surface-2: #efe9dc;
-  --border: rgba(30, 36, 48, 0.13);
-  --border-strong: rgba(168, 112, 24, 0.48);
-  --text: #1c2230;
-  --text-muted: #4a5160;
-  --text-soft: #6c7382;
-  --gold: #b47514;
-  --gold-bright: #985e09;
-  --copper: #b47514;
-  --cyan: #b47514;
-  --magenta: #b47514;
-  --shadow-lg: 0 10px 26px rgba(28, 34, 48, 0.08);
+  --bg: #f6f5f2;
+  --bg-elevated: #eeece7;
+  --surface: #ffffff;
+  --surface-2: #f1efe9;
+  --border: rgba(17, 24, 39, 0.1);
+  --border-strong: rgba(180, 117, 20, 0.48);
+  --text: #141923;
+  --text-muted: #4b5563;
+  --text-soft: #6b7280;
+  --gold: #b87914;
+  --gold-bright: #986008;
+  --copper: #b87914;
+  --cyan: #b87914;
+  --magenta: #b87914;
+  --shadow-lg: 0 10px 28px rgba(17, 24, 39, 0.08);
 }
 
+/* Header & Mobile Nav */
 :root[data-theme='light'] .site-header {
-  background: rgba(244, 239, 230, 0.94);
+  background: rgba(246, 245, 242, 0.92);
+}
+
+:root[data-theme='light'] .menu-toggle span {
+  background: var(--text);
 }
 
 :root[data-theme='light'] .nav-links.open {
-  background: rgba(251, 248, 241, 0.98);
+  background: rgba(246, 245, 242, 0.98);
   border-color: var(--border);
 }
 
-/* Eye-comfortable warm parchment Hero in Light Mode */
+/* Clean Alabaster Editorial Hero */
 :root[data-theme='light'] .hero {
-  background: #f4efe6;
+  background: linear-gradient(180deg, #f6f5f2 0%, #eeece7 100%);
 }
 
 :root[data-theme='light'] .hero-video,
 :root[data-theme='light'] .hero-image {
-  opacity: 0.42;
-  filter: brightness(1.12) contrast(0.92) saturate(0.82);
+  opacity: 0.14;
+  filter: grayscale(35%) brightness(1.38) contrast(1.02);
 }
 
 :root[data-theme='light'] .hero-shade {
   background:
-    linear-gradient(96deg, rgba(244, 239, 230, 0.92) 0%, rgba(244, 239, 230, 0.8) 48%, rgba(244, 239, 230, 0.56) 78%, rgba(244, 239, 230, 0.48) 100%),
-    linear-gradient(180deg, rgba(244, 239, 230, 0.52) 0%, transparent 24%, transparent 72%, rgba(244, 239, 230, 0.98) 100%);
+    linear-gradient(96deg, rgba(246, 245, 242, 0.92) 0%, rgba(246, 245, 242, 0.82) 50%, rgba(246, 245, 242, 0.68) 100%),
+    linear-gradient(180deg, rgba(246, 245, 242, 0.6) 0%, transparent 28%, transparent 72%, rgba(246, 245, 242, 0.98) 100%);
 }
 
 :root[data-theme='light'] .hero-content {
@@ -4408,109 +4413,204 @@ a.dev-pill:hover {
 }
 
 :root[data-theme='light'] .hero .eyebrow {
-  color: #985e09;
+  color: #986008;
 }
 
 :root[data-theme='light'] .hero h1 {
-  color: #1c2230;
+  color: #141923;
 }
 
 :root[data-theme='light'] .hero h1 em {
-  color: #b47514;
+  color: #b87914;
 }
 
 :root[data-theme='light'] .hero-intro {
-  color: #3f4654;
+  color: #4b5563;
 }
 
-:root[data-theme='light'] .button-gold {
-  background: #e6b35a;
-  color: #161e2e;
-}
-
-:root[data-theme='light'] .button-gold:hover {
-  background: #f0c26f;
-  color: #161e2e;
-}
-
-:root[data-theme='light'] .button-glass {
-  background: rgba(251, 248, 241, 0.88);
-  border-color: rgba(30, 36, 48, 0.22);
-  color: #1c2230;
-}
-
-:root[data-theme='light'] .button-glass:hover {
-  background: #fbf8f1;
-  border-color: #b47514;
-}
-
-:root[data-theme='light'] .lnp-3d-floor {
-  background: radial-gradient(ellipse at center, rgba(28, 34, 48, 0.28) 0%, transparent 72%);
-}
-
+:root[data-theme='light'] .button-gold,
 :root[data-theme='light'] .btn-primary,
 :root[data-theme='light'] .nav-cta {
   background: #e6b35a;
-  color: #161e2e;
+  color: #141923;
 }
 
+:root[data-theme='light'] .button-gold:hover,
 :root[data-theme='light'] .btn-primary:hover,
 :root[data-theme='light'] .nav-cta:hover {
   background: #f0c26f;
-  color: #161e2e;
+  color: #141923;
+}
+
+:root[data-theme='light'] .button-glass,
+:root[data-theme='light'] .btn-ghost {
+  background: #ffffff;
+  border-color: rgba(17, 24, 39, 0.16);
+  color: #141923;
+  box-shadow: 0 2px 10px rgba(17, 24, 39, 0.05);
+}
+
+:root[data-theme='light'] .button-glass:hover,
+:root[data-theme='light'] .btn-ghost:hover {
+  background: #faf9f6;
+  border-color: #b87914;
+  color: #141923;
+}
+
+:root[data-theme='light'] .lnp-3d-floor {
+  background: radial-gradient(ellipse at center, rgba(17, 24, 39, 0.22) 0%, transparent 72%);
+}
+
+/* Partner Ticker & Bridge */
+:root[data-theme='light'] .partner-ticker {
+  background: #eeece7;
+  border-color: var(--border);
+}
+
+:root[data-theme='light'] .strip-bridge {
+  background: var(--bg);
+}
+
+:root[data-theme='light'] .intro-band {
+  background: var(--bg-elevated);
+}
+
+/* Services Catalogue, Search & Tiles */
+:root[data-theme='light'] .search-box input,
+:root[data-theme='light'] .filter-pill,
+:root[data-theme='light'] .tab-btn,
+:root[data-theme='light'] .cat-tab {
+  background: #ffffff;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+:root[data-theme='light'] .search-box input:focus {
+  background: #ffffff;
+  border-color: var(--gold);
+}
+
+:root[data-theme='light'] .service-tile {
+  background: #ffffff;
+  border-color: var(--border);
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.03);
+}
+
+:root[data-theme='light'] .service-tile:hover {
+  background: #faf9f5;
+  border-color: var(--border-strong);
+}
+
+:root[data-theme='light'] .service-tile.is-selected {
+  background: rgba(230, 179, 90, 0.14);
+  border-color: #b87914;
+}
+
+/* Three Pillars Hall of Fame */
+:root[data-theme='light'] .pillar-card {
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.04);
+}
+
+:root[data-theme='light'] .pillar-card:hover {
+  background: #faf9f5;
 }
 
 :root[data-theme='light'] .pillar-photo-slot {
-  background: rgba(180, 117, 20, 0.06);
+  background: rgba(184, 121, 20, 0.06);
 }
 
-:root[data-theme='light'] .gallery-media {
-  background: #e5ded1;
+/* Trusted Clients Wall & Plaques */
+:root[data-theme='light'] .partner-wall-bar {
+  background: #ffffff;
+  border-color: var(--border);
+  box-shadow: 0 4px 18px rgba(17, 24, 39, 0.04);
 }
 
-:root[data-theme='light'] .gallery-zoom-badge {
-  background: rgba(251, 248, 241, 0.92);
-  color: #985e09;
-  border-color: rgba(180, 117, 20, 0.45);
+:root[data-theme='light'] .partner-wall,
+:root[data-theme='light'] .partner-plaque {
+  background: #ffffff;
+  border-color: var(--border);
+}
+
+:root[data-theme='light'] .partner-plaque:hover {
+  background: #faf9f5;
+  border-color: var(--border-strong);
+}
+
+:root[data-theme='light'] .client-pill,
+:root[data-theme='light'] .service-row-chip,
+:root[data-theme='light'] .team-role-pill {
+  background: #ffffff;
+  border-color: var(--border);
+}
+
+/* About, Process & Contact */
+:root[data-theme='light'] .ops-item,
+:root[data-theme='light'] .process-card,
+:root[data-theme='light'] .detail-card,
+:root[data-theme='light'] .contact-card {
+  background: #ffffff;
+  border-color: var(--border);
+  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.04);
+}
+
+:root[data-theme='light'] .contact-row-link:hover {
+  background: #f1efe9;
+}
+
+/* Reviews & 2023 Portfolio Gallery */
+:root[data-theme='light'] .review-card,
+:root[data-theme='light'] .gallery-card {
+  background: #ffffff;
+  border-color: var(--border);
+  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.04);
 }
 
 :root[data-theme='light'] .review-card--google {
-  border-color: rgba(180, 117, 20, 0.42);
-  background: linear-gradient(155deg, rgba(230, 179, 90, 0.14), var(--surface));
+  border-color: rgba(184, 121, 20, 0.42);
+  background: linear-gradient(155deg, rgba(230, 179, 90, 0.14), #ffffff);
 }
 
+:root[data-theme='light'] .gallery-media {
+  background: #e9e6df;
+}
+
+:root[data-theme='light'] .gallery-zoom-badge {
+  background: rgba(255, 255, 255, 0.94);
+  color: #986008;
+  border-color: rgba(184, 121, 20, 0.45);
+}
+
+/* Footer & Floating Dock */
 :root[data-theme='light'] .footer {
-  background: #ebe4d7;
+  background: #eeece7;
 }
 
 :root[data-theme='light'] .floating-inquire {
-  background: rgba(251, 248, 241, 0.96);
-  border-color: rgba(180, 117, 20, 0.45);
-  box-shadow: 0 10px 24px rgba(28, 34, 48, 0.12);
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(184, 121, 20, 0.45);
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.12);
 }
 
 :root[data-theme='light'] .floating-call,
 :root[data-theme='light'] .floating-locate {
-  background: #f4efe6;
-  border-color: rgba(30, 36, 48, 0.14);
-  color: #1c2230;
+  background: #f6f5f2;
+  border-color: rgba(17, 24, 39, 0.12);
+  color: #141923;
 }
 
 :root[data-theme='light'] .floating-locate svg {
   color: #0369a1;
 }
 
+/* Lightbox */
 :root[data-theme='light'] .lightbox-close {
-  background: rgba(251, 248, 241, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border-color: var(--border);
   color: var(--text);
 }
 
 :root[data-theme='light'] .lightbox-media img {
-  background: #e5ded1;
-}
-
-:root[data-theme='light'] .client-pill,
-:root[data-theme='light'] .service-row-chip {
-  background: var(--surface);
+  background: #e9e6df;
 }

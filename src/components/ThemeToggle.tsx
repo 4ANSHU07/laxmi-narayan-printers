@@ -10,7 +10,7 @@ function applyTheme(mode: ThemeMode) {
   document.documentElement.dataset.theme = mode;
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', mode === 'light' ? '#f4efe6' : '#161e2e');
+    metaTheme.setAttribute('content', mode === 'light' ? '#f6f5f2' : '#161e2e');
   }
 }
 
