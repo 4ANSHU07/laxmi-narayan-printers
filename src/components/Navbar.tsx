@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import LnpLogo from '@/components/LnpLogo';
+import ThemeToggle from '@/components/ThemeToggle';
 import { useSelectedServices } from '@/components/SelectedServicesContext';
 
 const NAV_ITEMS = [
@@ -70,38 +71,42 @@ export default function Navbar() {
           <LnpLogo variant="compact" />
         </a>
 
-        <button
-          type="button"
-          className="menu-toggle"
-          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          <span />
-          <span />
-        </button>
-
-        <nav className={`nav-links${menuOpen ? ' open' : ''}`} aria-label="Main navigation">
-          {NAV_ITEMS.map((item) => (
+        <div className="header-right">
+          <nav className={`nav-links${menuOpen ? ' open' : ''}`} aria-label="Main navigation">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                className={activeId === item.id ? 'is-current' : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
             <a
-              key={item.id}
-              href={item.href}
-              className={activeId === item.id ? 'is-current' : undefined}
+              className="nav-cta"
+              href={quoteHref}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
             >
-              {item.label}
+              {count > 0 ? `Get a quote (${count})` : 'Get a quote'} <span>↗</span>
             </a>
-          ))}
-          <a
-            className="nav-cta"
-            href={quoteHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMenuOpen(false)}
+          </nav>
+
+          <ThemeToggle />
+
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {count > 0 ? `Get a quote (${count})` : 'Get a quote'} <span>↗</span>
-          </a>
-        </nav>
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
     </header>
   );

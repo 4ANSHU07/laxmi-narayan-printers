@@ -4310,3 +4310,171 @@ a.dev-pill:hover {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Theme Toggle Button & Eye-Comfortable Warm Parchment Light Theme
+   ========================================================================== */
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+.theme-toggle svg {
+  width: 15px;
+  height: 15px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+@media (max-width: 620px) {
+  .theme-toggle {
+    padding: 7px 9px;
+  }
+
+  .theme-toggle-label {
+    display: none;
+  }
+}
+
+:root[data-theme='light'] {
+  --bg: #f4efe6;
+  --bg-elevated: #ebe4d7;
+  --surface: #fbf8f1;
+  --surface-2: #efe9dc;
+  --border: rgba(30, 36, 48, 0.13);
+  --border-strong: rgba(168, 112, 24, 0.48);
+  --text: #1c2230;
+  --text-muted: #4a5160;
+  --text-soft: #6c7382;
+  --gold: #b47514;
+  --gold-bright: #985e09;
+  --copper: #b47514;
+  --cyan: #b47514;
+  --magenta: #b47514;
+  --shadow-lg: 0 10px 26px rgba(28, 34, 48, 0.08);
+}
+
+:root[data-theme='light'] .site-header {
+  background: rgba(244, 239, 230, 0.94);
+}
+
+:root[data-theme='light'] .nav-links.open {
+  background: rgba(251, 248, 241, 0.98);
+  border-color: var(--border);
+}
+
+/* Keep Hero video showcase rich and legible in both modes */
+:root[data-theme='light'] .hero {
+  background: #161e2e;
+}
+
+:root[data-theme='light'] .hero h1,
+:root[data-theme='light'] .hero-sub,
+:root[data-theme='light'] .hero-eyebrow {
+  color: #faf8f4;
+}
+
+:root[data-theme='light'] .hero h1 em {
+  color: #f3c97a;
+}
+
+:root[data-theme='light'] .hero .btn-ghost {
+  background: rgba(22, 30, 46, 0.72);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #faf8f4;
+}
+
+:root[data-theme='light'] .hero .btn-ghost:hover {
+  background: rgba(22, 30, 46, 0.9);
+  border-color: #e6b35a;
+}
+
+:root[data-theme='light'] .btn-primary,
+:root[data-theme='light'] .nav-cta {
+  background: #e6b35a;
+  color: #161e2e;
+}
+
+:root[data-theme='light'] .btn-primary:hover,
+:root[data-theme='light'] .nav-cta:hover {
+  background: #f0c26f;
+  color: #161e2e;
+}
+
+:root[data-theme='light'] .pillar-photo-slot {
+  background: rgba(180, 117, 20, 0.06);
+}
+
+:root[data-theme='light'] .gallery-media {
+  background: #e5ded1;
+}
+
+:root[data-theme='light'] .gallery-zoom-badge {
+  background: rgba(251, 248, 241, 0.92);
+  color: #985e09;
+  border-color: rgba(180, 117, 20, 0.45);
+}
+
+:root[data-theme='light'] .review-card--google {
+  border-color: rgba(180, 117, 20, 0.42);
+  background: linear-gradient(155deg, rgba(230, 179, 90, 0.14), var(--surface));
+}
+
+:root[data-theme='light'] .footer {
+  background: #ebe4d7;
+}
+
+:root[data-theme='light'] .floating-inquire {
+  background: rgba(251, 248, 241, 0.96);
+  border-color: rgba(180, 117, 20, 0.45);
+  box-shadow: 0 10px 24px rgba(28, 34, 48, 0.12);
+}
+
+:root[data-theme='light'] .floating-call,
+:root[data-theme='light'] .floating-locate {
+  background: #f4efe6;
+  border-color: rgba(30, 36, 48, 0.14);
+  color: #1c2230;
+}
+
+:root[data-theme='light'] .floating-locate svg {
+  color: #0369a1;
+}
+
+:root[data-theme='light'] .lightbox-close {
+  background: rgba(251, 248, 241, 0.92);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+:root[data-theme='light'] .lightbox-media img {
+  background: #e5ded1;
+}
+
+:root[data-theme='light'] .client-pill,
+:root[data-theme='light'] .service-row-chip {
+  background: var(--surface);
+}
