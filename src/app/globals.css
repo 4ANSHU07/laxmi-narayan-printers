@@ -4386,30 +4386,66 @@ a.dev-pill:hover {
   border-color: var(--border);
 }
 
-/* Keep Hero video showcase rich and legible in both modes */
+/* Eye-comfortable warm parchment Hero in Light Mode */
 :root[data-theme='light'] .hero {
-  background: #161e2e;
+  background: #f4efe6;
 }
 
-:root[data-theme='light'] .hero h1,
-:root[data-theme='light'] .hero-sub,
-:root[data-theme='light'] .hero-eyebrow {
-  color: #faf8f4;
+:root[data-theme='light'] .hero-video,
+:root[data-theme='light'] .hero-image {
+  opacity: 0.42;
+  filter: brightness(1.12) contrast(0.92) saturate(0.82);
+}
+
+:root[data-theme='light'] .hero-shade {
+  background:
+    linear-gradient(96deg, rgba(244, 239, 230, 0.92) 0%, rgba(244, 239, 230, 0.8) 48%, rgba(244, 239, 230, 0.56) 78%, rgba(244, 239, 230, 0.48) 100%),
+    linear-gradient(180deg, rgba(244, 239, 230, 0.52) 0%, transparent 24%, transparent 72%, rgba(244, 239, 230, 0.98) 100%);
+}
+
+:root[data-theme='light'] .hero-content {
+  text-shadow: none;
+}
+
+:root[data-theme='light'] .hero .eyebrow {
+  color: #985e09;
+}
+
+:root[data-theme='light'] .hero h1 {
+  color: #1c2230;
 }
 
 :root[data-theme='light'] .hero h1 em {
-  color: #f3c97a;
+  color: #b47514;
 }
 
-:root[data-theme='light'] .hero .btn-ghost {
-  background: rgba(22, 30, 46, 0.72);
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #faf8f4;
+:root[data-theme='light'] .hero-intro {
+  color: #3f4654;
 }
 
-:root[data-theme='light'] .hero .btn-ghost:hover {
-  background: rgba(22, 30, 46, 0.9);
-  border-color: #e6b35a;
+:root[data-theme='light'] .button-gold {
+  background: #e6b35a;
+  color: #161e2e;
+}
+
+:root[data-theme='light'] .button-gold:hover {
+  background: #f0c26f;
+  color: #161e2e;
+}
+
+:root[data-theme='light'] .button-glass {
+  background: rgba(251, 248, 241, 0.88);
+  border-color: rgba(30, 36, 48, 0.22);
+  color: #1c2230;
+}
+
+:root[data-theme='light'] .button-glass:hover {
+  background: #fbf8f1;
+  border-color: #b47514;
+}
+
+:root[data-theme='light'] .lnp-3d-floor {
+  background: radial-gradient(ellipse at center, rgba(28, 34, 48, 0.28) 0%, transparent 72%);
 }
 
 :root[data-theme='light'] .btn-primary,
